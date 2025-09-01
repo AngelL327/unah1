@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
   <base href="/">
 
   <meta charset="UTF-8">
@@ -18,37 +31,8 @@
 
   <title>unahclass</title>
   <link rel="manifest" href="manifest.json">
-
-  <!-- Script para bloquear PC -->
-  <script>
-    // Detecta si el usuario es móvil
-    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
-
-    if (!isMobile) {
-      // Si no es móvil, muestra mensaje y no carga Flutter
-      document.addEventListener("DOMContentLoaded", function() {
-        document.body.innerHTML = `
-          <div style="display:flex;justify-content:center;align-items:center;height:100vh;text-align:center;padding:20px;">
-            <h2>Esta app solo funciona en dispositivos móviles 📱</h2>
-            <p>Abre este enlace desde tu teléfono Android o iOS.</p>
-          </div>
-        `;
-      });
-    }
-  </script>
 </head>
 <body>
-  <!-- Solo se cargará si es móvil -->
-  <script>
-    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
-    if (isMobile) {
-      // Carga Flutter
-      const script = document.createElement("script");
-      script.src = "flutter_bootstrap.js";
-      script.async = true;
-      document.body.appendChild(script);
-    }
-  </script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
-
